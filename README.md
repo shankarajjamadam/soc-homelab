@@ -28,6 +28,18 @@ A saved Splunk correlation search ties phases 3-5 together by ProcessGuid, recon
 
 Full detection matrix with MITRE mappings and cross-layer notes: [docs/attack-detection-matrix.md](docs/attack-detection-matrix.md).
 
+## Cloud SIEM: Microsoft Sentinel
+
+An Azure extension of the lab (SC-200 hands-on): a Windows Server VM sends security events via the Azure Monitor Agent into Microsoft Sentinel, with two MITRE-mapped detections and automated response.
+
+| Detection | MITRE ATT&CK | Automated response |
+|-----------|--------------|--------------------|
+| Password spraying (EID 4625, many usernames from one source) | T1110.003 | Automation rule: tag + set Active |
+| Local user account created (EID 4720) | T1136.001 | Logic App playbook: L1 triage comment on the incident |
+
+Includes an evidence-led troubleshooting case (playbook not running), resolved using the Azure Activity log, SentinelHealth and the Sentinel REST API.
+
+Full write-up: [sentinel-lab-detections-and-automation.md](sentinel\sentinel-lab-detections-and-automation.md)
 ## Repo contents
 
 ```
